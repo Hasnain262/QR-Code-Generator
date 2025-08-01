@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code Generator | @hasnainali</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-800 min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-sm bg-white rounded-xl p-6 shadow-lg flex flex-col items-start justify-center">
+    <p class="font-semibold text-sm text-gray-800 mb-2">Enter your Text or URL</p>
+    <input
+      type="text"
+      id="qrText"
+      placeholder="Text or URL"
+      class="w-full h-12 border border-indigo-600 rounded-md px-3 mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+
+    <div
+      id="imgbox"
+      class="w-48 overflow-hidden transition-all duration-500 max-h-0 mx-auto rounded-md"
+    >
+      <img src="" id="qrImage" alt="" class="w-full p-2" />
+    </div>
+
+    <button
+      onclick="GenerateQR()"
+      class="w-full h-12 mt-6 bg-indigo-600 text-white rounded-md shadow-md font-medium hover:bg-indigo-700 transition"
+    >
+      Generate QR Code
+    </button>
+  </div>
+
+  <script>
+    const imgbox = document.getElementById("imgbox");
+    const qrImage = document.getElementById("qrImage");
+    const qrText = document.getElementById("qrText");
+
+    function GenerateQR() {
+      if (qrText.value.trim() === "") {
+        imgbox.classList.remove("max-h-[300px]");
+        imgbox.classList.add("max-h-0");
+        qrImage.src = "";
+      } else {
+        qrImage.src =
+          "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
+          encodeURIComponent(qrText.value);
+        imgbox.classList.remove("max-h-0");
+        imgbox.classList.add("max-h-[300px]");
+      }
+    }
+  </script>
+</body>
+</html>
